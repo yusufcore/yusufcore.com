@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammad Yusuf | Systems Engineering · yusufcore.com</title>
+    <meta name="description" content="Proof of work and portfolio of Mohammad Yusuf, a 3rd-year 6th-semester B.Tech CSE student at Integral University, Lucknow focusing on C, C++, and Systems Engineering.">
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            indigo: '#6366f1',
+                            cyan: '#06b6d4',
+                        }
+                    },
+                    animation: {
+                        'blink': 'blink 1s step-end infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle grid background */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden w-full">
+
+    <!-- Background Ambient Glows -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-grid-pattern max-w-full">
+        <div class="absolute -top-40 -right-40 w-72 sm:w-96 h-72 sm:h-96 bg-indigo-500/15 dark:bg-indigo-600/15 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-40 w-72 sm:w-96 h-72 sm:h-96 bg-cyan-500/15 dark:bg-cyan-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-indigo-500/10 dark:bg-violet-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- Brand / Domain -->
+            <a href="#home" class="font-mono text-xs sm:text-base font-semibold tracking-tight flex items-center gap-0.5 sm:gap-1 group min-w-0">
+                <span class="text-indigo-600 dark:text-indigo-400 shrink-0">&lt;</span>
+                <span class="text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors truncate">developeryusuf.com</span>
+                <span class="text-indigo-600 dark:text-indigo-400 shrink-0">/&gt;</span>
+                <span class="w-1.5 h-3.5 sm:h-4 bg-cyan-500 animate-blink inline-block ml-0.5 rounded-sm shrink-0"></span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-1">
+                <a href="#home" class="nav-link px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors">Home</a>
+                <a href="#about" class="nav-link px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors">About</a>
+                <a href="#skills" class="nav-link px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors">Fundamentals</a>
+                <a href="#projects" class="nav-link px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors">Proof of Work</a>
+                <a href="#education" class="nav-link px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors">Education</a>
+                <a href="#contact" class="nav-link px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors">Contact</a>
+                
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" aria-label="Toggle Dark/Light Mode" class="ml-2 p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-200/70 dark:bg-slate-800/70 text-slate-700 dark:text-cyan-400 hover:bg-slate-300/70 dark:hover:bg-slate-700/70 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Controls (44x44px touch targets) -->
+            <div class="flex items-center gap-2 md:hidden shrink-0">
+                <button id="theme-toggle-mobile" aria-label="Toggle Dark/Light Mode" class="w-11 h-11 flex items-center justify-center rounded-xl bg-slate-200/70 dark:bg-slate-800/70 text-slate-700 dark:text-cyan-400 active:scale-95 transition-transform">
+                    <i id="theme-icon-mobile" class="fa-solid fa-sun text-base"></i>
+                </button>
+                <button id="mobile-menu-btn" aria-label="Open Menu" class="w-11 h-11 flex items-center justify-center rounded-xl bg-slate-200/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 active:scale-95 transition-transform">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1 shadow-xl">
+            <a href="#home" class="mobile-link flex items-center min-h-[44px] px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800">Home</a>
+            <a href="#about" class="mobile-link flex items-center min-h-[44px] px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800">About</a>
+            <a href="#skills" class="mobile-link flex items-center min-h-[44px] px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800">Fundamentals</a>
+            <a href="#projects" class="mobile-link flex items-center min-h-[44px] px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800">Proof of Work</a>
+            <a href="#education" class="mobile-link flex items-center min-h-[44px] px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800">Education</a>
+            <a href="#contact" class="mobile-link flex items-center min-h-[44px] px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-indigo-50 dark:hover:bg-slate-800">Contact</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 overflow-x-hidden">
+
+        <!-- 2. Hero Section -->
+        <section id="home" class="min-h-screen flex items-center pt-24 pb-12 sm:pt-28 sm:pb-16">
+            <div class="w-full grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-7 space-y-5 sm:space-y-6 reveal active min-w-0">
+                    <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-700 dark:text-cyan-300 text-xs sm:text-sm font-mono max-w-full">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                        <span class="leading-snug">Open to Systems Engineering Internships & Real-World Work</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Hi, I'm <span class="bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 dark:from-indigo-400 dark:via-cyan-400 dark:to-indigo-300 bg-clip-text text-transparent">Mohammad Yusuf</span>
+                    </h1>
+
+                    <div class="min-h-[2.25rem] sm:min-h-[2.5rem] flex items-center font-mono text-base sm:text-2xl text-slate-600 dark:text-slate-300 break-words max-w-full">
+                        <span class="text-indigo-600 dark:text-cyan-400 mr-2 shrink-0">&gt;</span>
+                        <span id="typewriter" class="break-words"></span>
+                        <span class="w-2 h-5 sm:h-6 bg-indigo-500 dark:bg-cyan-400 ml-1 animate-blink shrink-0"></span>
+                    </div>
+
+                    <p class="text-sm sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
+                        A 3rd-year (6th semester) <strong class="text-slate-900 dark:text-slate-200 font-semibold">B.Tech CSE</strong> student at <strong class="text-slate-900 dark:text-slate-200 font-semibold">Integral University, Lucknow</strong>. This is my sole place for proof of work in systems programming, memory management, and low-level engineering using C and C++.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 pt-2">
+                        <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5 text-sm sm:text-base">
+                            View Proof of Work
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-cyan-400 text-slate-800 dark:text-slate-200 font-semibold transition-all hover:-translate-y-0.5 text-sm sm:text-base">
+                            Get in Touch
+                        </a>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-3 sm:pt-4">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-11 h-11 flex items-center justify-center rounded-xl bg-slate-200/70 dark:bg-slate-900/80 border border-slate-300/60 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:border-indigo-500/50 transition-all">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 flex items-center justify-center rounded-xl bg-slate-200/70 dark:bg-slate-900/80 border border-slate-300/60 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:border-indigo-500/50 transition-all">
+                            <i class="fa-brands fa-linkedin-in text-lg"></i>
+                        </a>
+                        <a href="mailto:hello@developeryusuf.com" aria-label="Email" class="w-11 h-11 flex items-center justify-center rounded-xl bg-slate-200/70 dark:bg-slate-900/80 border border-slate-300/60 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 hover:border-indigo-500/50 transition-all">
+                            <i class="fa-solid fa-envelope text-lg"></i>
+                        </a>
+                        <span class="hidden sm:inline-block h-px w-12 bg-slate-300 dark:bg-slate-700 ml-2"></span>
+                        <span class="hidden sm:inline-block font-mono text-xs text-slate-500 dark:text-slate-400">developeryusuf.com</span>
+                    </div>
+                </div>
+
+                <!-- Right Terminal Visual Card (Visible & Cleanly Scaled on Mobile) -->
+                <div class="lg:col-span-5 reveal active w-full min-w-0">
+                    <div class="relative sm:animate-float">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-2xl blur opacity-25 dark:opacity-30"></div>
+                        <div class="relative bg-slate-900 text-slate-100 rounded-2xl border border-slate-700/80 shadow-2xl overflow-hidden font-mono text-[11px] sm:text-sm">
+                            <!-- Terminal Header -->
+                            <div class="flex items-center justify-between px-3.5 sm:px-4 py-2.5 sm:py-3 bg-slate-800/80 border-b border-slate-700/80">
+                                <div class="flex items-center gap-1.5 sm:gap-2">
+                                    <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="text-slate-400 text-[11px] sm:text-xs">yusuf@ubuntu:~</span>
+                                <i class="fa-solid fa-terminal text-slate-500 text-[11px] sm:text-xs"></i>
+                            </div>
+                            <!-- Terminal Body -->
+                            <div class="p-4 sm:p-5 space-y-2 leading-relaxed overflow-x-auto">
+                                <p><span class="text-emerald-400">$</span> <span class="text-cyan-300">whoami</span></p>
+                                <p class="text-slate-300 pl-2">Mohammad Yusuf</p>
+                                <p class="pt-1"><span class="text-emerald-400">$</span> <span class="text-cyan-300">cat</span> profile.json</p>
+                                <pre class="text-slate-300 pl-2 overflow-x-auto max-w-full">{
+  <span class="text-indigo-400">"domain"</span>: <span class="text-amber-300">"developeryusuf.com"</span>,
+  <span class="text-indigo-400">"university"</span>: <span class="text-amber-300">"Integral University, Lucknow"</span>,
+  <span class="text-indigo-400">"degree"</span>: <span class="text-amber-300">"B.Tech CSE (3rd Year, Sem 6)"</span>,
+  <span class="text-indigo-400">"cgpa"</span>: <span class="text-amber-300">"7.19 (up from 6.0)"</span>,
+  <span class="text-indigo-400">"core"</span>: [
+    <span class="text-cyan-300">"C"</span>,
+    <span class="text-cyan-300">"C++"</span>,
+    <span class="text-cyan-300">"Linux / Ubuntu"</span>
+  ],
+  <span class="text-indigo-400">"scripting"</span>: <span class="text-amber-300">"Python (when required)"</span>,
+  <span class="text-indigo-400">"focus"</span>: <span class="text-amber-300">"Systems & Low-Level Engineering"</span>,
+  <span class="text-indigo-400">"openToWork"</span>: <span class="text-emerald-400">true</span>
+}</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. About Me Section -->
+        <section id="about" class="py-14 sm:py-20 scroll-mt-16">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="font-mono text-sm text-indigo-600 dark:text-cyan-400">01.</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">About Me</h2>
+                    <span class="h-px flex-1 bg-slate-200 dark:bg-slate-800 ml-2 sm:ml-4"></span>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 mt-6 sm:mt-8 items-start">
+                    <div class="lg:col-span-7 space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-lg">
+                        <p>
+                            I'm <strong class="text-slate-900 dark:text-white">Mohammad Yusuf</strong>, a B.Tech Computer Science and Engineering student entering my <strong class="text-slate-900 dark:text-white">3rd year, 6th semester</strong> at <strong class="text-slate-900 dark:text-white">Integral University, Lucknow</strong> (starting January 4, 2027).
+                        </p>
+                        <p>
+                            My primary focus is strengthening computer science fundamentals from the ground up using <strong class="text-slate-900 dark:text-white">C and C++</strong> (reaching for Python when scripting is required). I do my daily engineering inside an <strong class="text-slate-900 dark:text-white">Ubuntu Linux</strong> environment running alongside Windows 11 in a dual-boot setup on my 1TB SSD.
+                        </p>
+                        <p>
+                            Rather than chasing surface-level frameworks, I keep this site simple and dedicated as my sole place for proof of work in systems engineering. Right now, I am prioritizing real-world exposure to understand how production systems and engineering teams operate in practice.
+                        </p>
+                    </div>
+
+                    <!-- Quick Stat Cards -->
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:border-indigo-500/50 transition-colors">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-graduation-cap text-lg sm:text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">6th Semester</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">B.Tech CSE · Starting Jan 4, 2027</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:border-cyan-500/50 transition-colors">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cyan-100 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-chart-line text-lg sm:text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">7.19 CGPA</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Improved from 6.0 in Semester 1</p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4 sm:col-span-2 lg:col-span-1 hover:border-emerald-500/50 transition-colors">
+                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-briefcase text-lg sm:text-xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Open to Internships</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Systems & Backend Engineering</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Core Fundamentals Section -->
+        <section id="skills" class="py-14 sm:py-20 scroll-mt-16">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="font-mono text-sm text-indigo-600 dark:text-cyan-400">02.</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Core Fundamentals</h2>
+                    <span class="h-px flex-1 bg-slate-200 dark:bg-slate-800 ml-2 sm:ml-4"></span>
+                </div>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2 mb-6 sm:mb-8">The languages, operating system concepts, and tools I rely on.</p>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <!-- Languages -->
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 transition-all group">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-code text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white">Languages</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">C</span>
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">C++</span>
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"><i class="fa-brands fa-python text-sky-400 mr-1.5"></i>Python (when required)</span>
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">SQL</span>
+                        </div>
+                    </div>
+
+                    <!-- Systems & OS -->
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/40 transition-all group">
+                        <div class="w-10 h-10 rounded-lg bg-cyan-100 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-4">
+                            <i class="fa-brands fa-linux text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white">Systems & OS</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"><i class="fa-brands fa-ubuntu text-orange-500 mr-1.5"></i>Linux (Ubuntu)</span>
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Dual-Boot & Partitions</span>
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Process Management</span>
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Memory & Pointers</span>
+                        </div>
+                    </div>
+
+                    <!-- CS Fundamentals -->
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-violet-500/40 transition-all group">
+                        <div class="w-10 h-10 rounded-lg bg-violet-100 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-microchip text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white">CS Fundamentals</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Data Structures</span>
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Algorithms</span>
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Operating Systems</span>
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">DBMS</span>
+                        </div>
+                    </div>
+
+                    <!-- Tools & Environment -->
+                    <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 transition-all group">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-terminal text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold mb-4 text-slate-900 dark:text-white">Tools & Environment</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">GCC / G++</span>
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"><i class="fa-brands fa-git-alt text-orange-500 mr-1.5"></i>Git</span>
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"><i class="fa-brands fa-github mr-1.5"></i>GitHub</span>
+                            <span class="px-3 py-1.5 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Bash / CLI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Proof of Work Section -->
+        <section id="projects" class="py-14 sm:py-20 scroll-mt-16">
+            <div class="reveal">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 sm:mb-8">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="font-mono text-sm text-indigo-600 dark:text-cyan-400">03.</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Proof of Work</h2>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">Selected systems engineering entries and low-level implementations.</p>
+                    </div>
+
+                    <!-- Category Filter Buttons (Scroll-safe on narrow mobile) -->
+                    <div class="flex flex-wrap gap-2 overflow-x-auto pb-1 max-w-full" id="project-filters">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium bg-indigo-600 text-white transition-all whitespace-nowrap shrink-0">All</button>
+                        <button data-filter="cpp" class="filter-btn px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-all whitespace-nowrap shrink-0">C / C++</button>
+                        <button data-filter="os" class="filter-btn px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-all whitespace-nowrap shrink-0">OS & Memory</button>
+                        <button data-filter="cli" class="filter-btn px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-all whitespace-nowrap shrink-0">CLI Tools</button>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid md:grid-cols-2 gap-4 sm:gap-6" id="projects-grid">
+                    <!-- Project 1 -->
+                    <article data-category="os" class="project-card flex flex-col p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all hover:-translate-y-1 shadow-sm">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                <i class="fa-solid fa-memory text-xl"></i>
+                            </div>
+                            <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">OS & Memory</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Custom Memory Allocator</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5 flex-1">
+                            Minimalist malloc/free/realloc implementation in C exploring free lists, block splitting, coalescing, and heap fragmentation.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">C</span>
+                            <span class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">POSIX</span>
+                            <span class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Memory</span>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <a href="#" onclick="showToast('Write-up opened for Custom Memory Allocator!'); return false;" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-cyan-400 hover:underline">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Write-up
+                            </a>
+                            <a href="#" onclick="showToast('Source Code repository opened!'); return false;" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white ml-4">
+                                <i class="fa-brands fa-github"></i> Source Code
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article data-category="cpp" class="project-card flex flex-col p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 transition-all hover:-translate-y-1 shadow-sm">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-cyan-100 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                                <i class="fa-solid fa-terminal text-xl"></i>
+                            </div>
+                            <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-300">C / C++</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Unix-like Mini Shell</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5 flex-1">
+                            Interactive command-line shell built in C supporting process creation (fork/exec), piping, I/O redirection, and basic signal handling on Ubuntu.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">C</span>
+                            <span class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Linux</span>
+                            <span class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Syscalls</span>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <a href="#" onclick="showToast('Write-up opened for Unix-like Mini Shell!'); return false;" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-cyan-400 hover:underline">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Write-up
+                            </a>
+                            <a href="#" onclick="showToast('Source Code repository opened!'); return false;" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white ml-4">
+                                <i class="fa-brands fa-github"></i> Source Code
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article data-category="cpp" class="project-card flex flex-col p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all hover:-translate-y-1 shadow-sm">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                <i class="fa-solid fa-diagram-project text-xl"></i>
+                            </div>
+                            <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">C / C++</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Concurrent Thread Pool</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5 flex-1">
+                            Lightweight task scheduler in C++ using POSIX threads, mutexes, and condition variables to execute queued jobs across worker threads.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">C++</span>
+                            <span class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">pthreads</span>
+                            <span class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Concurrency</span>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <a href="#" onclick="showToast('Write-up opened for Concurrent Thread Pool!'); return false;" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-cyan-400 hover:underline">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Write-up
+                            </a>
+                            <a href="#" onclick="showToast('Source Code repository opened!'); return false;" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white ml-4">
+                                <i class="fa-brands fa-github"></i> Source Code
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article data-category="cli" class="project-card flex flex-col p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-violet-500/50 transition-all hover:-translate-y-1 shadow-sm">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-violet-100 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+                                <i class="fa-solid fa-file-code text-xl"></i>
+                            </div>
+                            <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-300">CLI Tools</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">CLI File & Log Analyzer</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-5 flex-1">
+                            Fast terminal utility for parsing large log files, filtering patterns, and reporting byte-level statistics with minimal memory overhead.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">C</span>
+                            <span class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Python</span>
+                            <span class="px-2.5 py-1 text-xs font-mono rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Linux CLI</span>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            <a href="#" onclick="showToast('Write-up opened for CLI File & Log Analyzer!'); return false;" class="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 dark:text-cyan-400 hover:underline">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Write-up
+                            </a>
+                            <a href="#" onclick="showToast('Source Code repository opened!'); return false;" class="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white ml-4">
+                                <i class="fa-brands fa-github"></i> Source Code
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Education & Journey Timeline -->
+        <section id="education" class="py-14 sm:py-20 scroll-mt-16">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="font-mono text-sm text-indigo-600 dark:text-cyan-400">04.</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Education & Journey</h2>
+                    <span class="h-px flex-1 bg-slate-200 dark:bg-slate-800 ml-2 sm:ml-4"></span>
+                </div>
+
+                <div class="mt-8 sm:mt-10 relative border-l-2 border-indigo-200 dark:border-slate-800 ml-2 sm:ml-6 space-y-8 sm:space-y-10">
+                    <!-- Timeline Item 1 -->
+                    <div class="relative pl-6 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-600 dark:bg-cyan-400 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                        <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Integral University, Lucknow</h3>
+                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-cyan-300">2024 – 2028 (Expected)</span>
+                            </div>
+                            <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400 mb-3">B.Tech in Computer Science & Engineering · 3rd Year, 6th Semester (starts Jan 4, 2027)</p>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mb-4">
+                                Maintained consistent academic progression, improving from a 6.0 CGPA in Semester 1 to a 7.19 CGPA through Semester 4 while building strong core fundamentals.
+                            </p>
+                            <div>
+                                <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Relevant Coursework</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Data Structures & Algorithms</span>
+                                    <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Operating Systems</span>
+                                    <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">DBMS</span>
+                                    <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Computer Architecture</span>
+                                    <span class="px-2.5 py-1 text-xs rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">C / C++ Programming</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="relative pl-6 sm:pl-10">
+                        <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-300 dark:bg-slate-700 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                        <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Independent Systems Study</h3>
+                                <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Ongoing</span>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm">
+                                Strengthening core CS fundamentals in C and C++, working inside an Ubuntu Linux environment, and documenting proof of work on <span class="font-mono text-indigo-600 dark:text-cyan-400">developeryusuf.com</span> while seeking real-world engineering exposure.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Contact Section -->
+        <section id="contact" class="py-14 sm:py-20 scroll-mt-16">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="font-mono text-sm text-indigo-600 dark:text-cyan-400">05.</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Get In Touch</h2>
+                    <span class="h-px flex-1 bg-slate-200 dark:bg-slate-800 ml-2 sm:ml-4"></span>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 mt-6 sm:mt-8">
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-5 space-y-5 sm:space-y-6">
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                            I'm actively looking for systems engineering internships and real-world opportunities to learn how production software is built and maintained. Reach out if you're hiring or want to collaborate.
+                        </p>
+
+                        <div class="space-y-3 sm:space-y-4">
+                            <a href="mailto:hello@developeryusuf.com" class="flex items-center gap-3.5 sm:gap-4 p-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-colors min-h-[60px]">
+                                <div class="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Email</p>
+                                    <p class="font-mono text-xs sm:text-sm font-medium text-slate-900 dark:text-white break-all">hello@developeryusuf.com</p>
+                                </div>
+                            </a>
+
+                            <div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                                <div class="w-10 h-10 rounded-lg bg-cyan-100 dark:bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-globe"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Website</p>
+                                    <p class="font-mono text-sm font-medium text-slate-900 dark:text-white">developeryusuf.com</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Location</p>
+                                    <p class="text-sm font-medium text-slate-900 dark:text-white">Lucknow, India</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="p-5 sm:p-8 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 sm:space-y-5" novalidate>
+                            <div class="grid sm:grid-cols-2 gap-4 sm:gap-5">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Name</label>
+                                    <input type="text" id="name" name="name" required placeholder="Your Name" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email</label>
+                                    <input type="email" id="email" name="email" required placeholder="you@example.com" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                                <textarea id="message" name="message" rows="4" required placeholder="Tell me about your team, project, or opportunity..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-semibold shadow-lg shadow-indigo-500/20 transition-all cursor-pointer">
+                                <i class="fa-solid fa-paper-plane text-sm"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 mt-6 sm:mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400 text-center sm:text-left">
+            <p>© 2026 Mohammad Yusuf · <span class="font-mono text-indigo-600 dark:text-cyan-400">developeryusuf.com</span></p>
+            <div class="flex items-center gap-5">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-2 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"><i class="fa-brands fa-github text-base"></i></a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"><i class="fa-brands fa-linkedin-in text-base"></i></a>
+                <a href="mailto:hello@developeryusuf.com" aria-label="Email" class="p-2 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"><i class="fa-solid fa-envelope text-base"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 px-4 sm:px-5 py-3.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 shadow-2xl">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
+        <span id="toast-msg" class="text-sm font-medium">Notification</span>
+    </div>
+
+    <script>
+        // 1. Dark / Light Theme Toggle
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeIconMobile = document.getElementById('theme-icon-mobile');
+
+        function updateThemeIcons(isDark) {
+            const cls = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+            themeIcon.className = cls;
+            themeIconMobile.className = cls;
+        }
+
+        function toggleTheme() {
+            const isDark = htmlEl.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcons(isDark);
+        }
+
+        // Initialize theme (defaults to dark)
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            htmlEl.classList.remove('dark');
+            updateThemeIcons(false);
+        } else {
+            htmlEl.classList.add('dark');
+            updateThemeIcons(true);
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.className = 'fa-solid fa-bars text-base';
+            });
+        });
+
+        // 3. Navbar Glassmorphism on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-white/80', 'dark:bg-slate-950/80', 'backdrop-blur-lg', 'border-slate-200/80', 'dark:border-slate-800/80', 'shadow-sm');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('bg-white/80', 'dark:bg-slate-950/80', 'backdrop-blur-lg', 'border-slate-200/80', 'dark:border-slate-800/80', 'shadow-sm');
+                navbar.classList.add('border-transparent');
+            }
+        });
+
+        // 4. Dynamic Typewriter Effect
+        const roles = [
+            "Systems Engineering",
+            "C & C++ Developer",
+            "B.Tech CSE @ Integral University",
+            "Low-Level Problem Solver"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById('typewriter');
+
+        function typeLoop() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typewriterEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 40 : 80;
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+            setTimeout(typeLoop, speed);
+        }
+        typeLoop();
+
+        // 5. Scroll Reveal Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 6. Project Category Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-indigo-600', 'text-white');
+                    b.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                });
+                btn.classList.add('bg-indigo-600', 'text-white');
+                btn.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 7. Toast Notification Helper
+        let toastTimeout;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = isError 
+                ? 'fa-solid fa-circle-exclamation text-rose-400' 
+                : 'fa-solid fa-circle-check text-emerald-400';
+
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+
+        // 8. Contact Form Validation & Submission
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!name || !email || !message) {
+                showToast('Please fill in all fields.', true);
+                return;
+            }
+            if (!emailRegex.test(email)) {
+                showToast('Please enter a valid email address.', true);
+                return;
+            }
+
+            showToast(`Thanks ${name}! Your message has been sent.`);
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
